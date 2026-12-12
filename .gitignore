@@ -1,0 +1,26 @@
+node_modules
+.next
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js build files
+.next/
+dist/
+out/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# ZIP backups
+*.zip

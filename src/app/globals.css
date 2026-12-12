@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-navy antialiased; }
+  h1, h2, h3, h4 { @apply font-display font-bold tracking-tight; }
+  :focus-visible { outline: 3px solid #3A86FF; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-bold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-coral { @apply btn bg-coral text-navy shadow-soft hover:brightness-95; }
+  .btn-sky { @apply btn bg-sky text-white hover:brightness-95; }
+  .btn-outline { @apply btn border-2 border-navy/20 bg-white text-navy hover:border-sky hover:text-sky; }
+  .btn-danger { @apply btn border-2 border-coral bg-white text-navy hover:bg-coral/10; }
+  .btn-sm { @apply px-3.5 py-1.5 text-sm; }
+  .card { @apply rounded-2xl border border-line bg-white shadow-soft; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-navy placeholder:text-navy/50 focus:border-sky focus:outline-none focus:ring-2 focus:ring-sky/40; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .badge-sun { @apply inline-flex items-center rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-navy; }
+  .badge-muted { @apply inline-flex items-center rounded-full bg-line px-2.5 py-0.5 text-xs font-bold text-navy; }
+  .skeleton { @apply animate-pulse rounded-xl bg-line; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .alert-error { @apply rounded-xl border border-coral bg-coral/10 px-4 py-3 text-sm font-semibold; }
+  .alert-ok { @apply rounded-xl border border-sky bg-sky/10 px-4 py-3 text-sm font-semibold; }
+}
+
+/* CHUTI WORLD animations */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-gentle-pulse {
+    animation: none !important;
+  }
+}
+ .glass-header {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 253, 249, 0.95) 0%,
+    rgba(219, 234, 254, 0.9) 55%,
+    rgba(147, 197, 253, 0.85) 100%
+  );
+}
+/* ───────── Marquee strips ───────── */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-duration: var(--dur, 40s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.marquee-left .marquee-track { animation-name: marquee-left; }
+.marquee-right .marquee-track { animation-name: marquee-right; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Gentle bounce on age bubbles */
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none !important; }
+}
+body {
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-poppins), var(--font-nunito), system-ui, sans-serif;
+}
+/* WhatsApp button */
+@keyframes wa-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  70%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes wa-wiggle {
+  0%, 82%, 100% { transform: rotate(0) scale(1); }
+  86% { transform: rotate(-14deg) scale(1.12); }
+  90% { transform: rotate(12deg) scale(1.12); }
+  94% { transform: rotate(-8deg) scale(1.06); }
+  97% { transform: rotate(5deg) scale(1.02); }
+}
+.wa-pop { animation: wa-pop 0.6s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.wa-wiggle { display: inline-grid; animation: wa-wiggle 5s ease-in-out 2.5s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-pop, .wa-wiggle { animation: none; }
+}
