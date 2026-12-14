@@ -3,7 +3,7 @@ export const BUSINESS = {
   tagline: 'Little Hand, Big Smile',
   address: ['70, W Tower St', 'Madurai Main', 'Madurai', 'Tamil Nadu – 625001', 'India'],
   phones: [
-    { display: '90470-92013', href: 'tel:+919047092013' },
+    { display: '9342900133', href: 'tel:+919342900133' },
     { display: '86089-07429', href: 'tel:+918608907429' },
   ],
   emails: ['info@chutiworld.com', 'contact@chutiworld.com'],

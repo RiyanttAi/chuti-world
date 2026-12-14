@@ -3,7 +3,7 @@ import { BUSINESS } from '@/config/business';
 export const PRIMARY_PHONE = BUSINESS.phones[0];
 export const PRIMARY_EMAIL = BUSINESS.emails[0];
 
-// 'tel:+919047092013' -> '919047092013' (digits only, as wa.me requires)
+// 'tel:+919342900133' -> '919342900133' (digits only, as wa.me requires)
 export const WHATSAPP = PRIMARY_PHONE.href.replace(/\D/g, '');
 
 export const WHATSAPP_LINK = (text: string) =>
