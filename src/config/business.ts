@@ -4,7 +4,7 @@ export const BUSINESS = {
   address: ['70, W Tower St', 'Madurai Main', 'Madurai', 'Tamil Nadu – 625001', 'India'],
   phones: [
     { display: '9342900133', href: 'tel:+919342900133' },
-    { display: '86089-07429', href: 'tel:+918608907429' },
+    
   ],
   emails: ['info@chutiworld.com', 'contact@chutiworld.com'],
 } as const;
