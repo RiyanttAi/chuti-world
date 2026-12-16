@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Nunito, Poppins } from 'next/font/google';
+import Chatbot from '@/components/Chatbot';
 import './globals.css';
 import { StoreProvider } from '@/components/StoreProvider';
 import { getUser } from '@/lib/auth';
@@ -21,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-IN" className={`${nunito.variable} ${poppins.variable}`}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
-        <StoreProvider userId={user?.id ?? null}>{children}</StoreProvider>
+        <StoreProvider userId={user?.id ?? null}>{children} <Chatbot /></StoreProvider>
       </body>
     </html>
   );
